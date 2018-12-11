@@ -7,6 +7,8 @@
 3.1 [基础参数引用](#基础参数引用)  
 3.2 [工具参数引用](#工具参数引用)  
 3.3 [cofig参数引用](#cofig参数引用)  
+3.4 [表参数引用](#表参数引用)  
+
 # 快速开始  
 1.下载项目  
 2.将 src/main/resources/document/jeecf.sql导入数据库，修改配置文件信息，数据库与redis连接信息  
@@ -71,4 +73,67 @@ outBaseDir 可以为空，生成文件输出的基础路径。
 ### cofig参数引用)
 1.params参数  ``<#assign params="${params}"?eval />``  
 2.module params参数 ``<#assign moduleParams="${moduleParams}"?eval />``
-
+### 表参数引用  
+使用${}获取  
+0.<#assign params="${data}"?eval />,表数据  
+1.table,业务表实体  
+2.table.name,业务表名称  
+3.table.comment,业务表注释  
+4.table.parentTableFk,父表外键名称  
+5.table.parent,父表实体  
+6.table.capitalizeClassName,首字母大写类名  
+7.table.uncapitalizeClassName,首字母小写类名  
+8.table.queryColumns,获取查询字段  
+9.table.insertColumns,获取插入字段  
+10.table.updateColumns,获取编辑字段  
+11.table.listColumns,获取列表字段  
+12.table.intervalColumns,获取区间字段  
+13.table.closeIntervalColumns,获取闭区间字段  
+14.table.openIntervalColumns,获取开区间字段  
+15.table.childList,获取字表  
+16.table.genTableColumns,获取表字段实体列表，下面以tableColumn表示字段实体  
+17.tableColumn.name,字段名称  
+18.tableColumn.isNull,是否为空，0为空，1非空  
+19.tableColumn.sort,字段循序  
+20.tableColumn.isKey,是否是主键  
+21.tableColumn.comment,字段注释  
+22.tableColumn.jdbcType,获取jdbc类型  
+23.tableColumn.type,获取类型  
+24.tableColumn.formType,获取form表单类型  
+25.tableColumn.field,获取属性  
+26.tableColumn.queryType,获取搜索类型  
+27.tableColumn.isInsert,是否插入字段  
+28.tableColumn.isEdit,是否编辑字段  
+29.tableColumn.isList,是否列表字段  
+30.tableColumn.isQuery,是否查询字段  
+31.tableColumn.simpleType,获取简写类型  
+32.tableColumn.simpleJdbcType,获取简写jdbc类型  
+33.tableColumn.simpleField,获取简写属性  
+34.tableColumn.dataLength,获取jdbc属性最大长度  
+#### java语言 simpleType与jdbcType 对应关系  
+String --> varchar,text  
+Integer --> integer,int,tinyint  
+Long --> bigint  
+Date --> date,datetime,timestamp  
+BigDecimal --> decimal  
+#### go语言 simpleType与jdbcType对应关系  
+string --> varchar,text  
+int64 --> bigint  
+int32 --> integer,int  
+int8 --> tinyint  
+float64 --> double,decimal  
+Time --> date,datetime,timestamp  
+#### queryType语义对应关系  
+0 --> "="  
+1 --> "!="  
+2 --> "> or <"  
+3 --> ">= or <="  
+4 --> "like"  
+5 --> "like%"  
+#### formType语义对应关系  
+0 --> 文本框  
+1 --> 文本域  
+2 --> 数字框  
+3 --> 时间框  
+4 --> 下拉框  
+5 --> 表格下拉框
