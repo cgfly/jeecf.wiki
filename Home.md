@@ -15,7 +15,7 @@
 7.2 [工具参数引用](#工具参数引用)  
 7.3 [cofig参数引用](#cofig参数引用)  
 7.4 [表参数引用](#表参数引用)  
-
+7.5 [表数据参数引用 ](#表数据参数引用)
 # 快速开始   
 1. 下载项目  
 2. 将 src/main/resources/document/jeecf.sql导入数据库，修改配置文件信息，数据库与redis连接信息  
@@ -119,10 +119,10 @@ rule配置用于定义代码生成的规则策略
 * strategy.name 策略名称
   1. many_table 根据表进行分组，多表单数据模式
   2. group_data 更具数据进行分组，单表多数据模式
-* strategy.type 过滤数据类型
+* strategy.type 策略类型
   1. param，通过动态参数设置属性，为默认值
   2. cure，固化属性参数
-* strategy.field 过滤属性类型
+* strategy.field 策略属性，多个用,号隔开
   1. 当type为param时，strategy.field 代码生成时，模版参数的属性
   2. 当type为cure时， strategy.field 为当前填写的属性  
 ### 代码生成模版文件
@@ -219,3 +219,11 @@ Time --> date,datetime,timestamp
 3 --> 时间框  
 4 --> 下拉框  
 5 --> 表格下拉框
+### 表数据参数引用  
+#### 单表数据  
+* <#assign jsonData="${data}"?eval />  表数据     
+#### 多表数据
+* ${data._name} 分组的第一个字段
+* ${data.*} *匹配分组字段名称
+* ${data._count} 当前组的数量
+* <#assign nodeData="${data._nodes}"?eval />  当前表数据，所有参数
