@@ -109,9 +109,22 @@ rule配置用于定义代码生成的规则策略
   2. user，获取当前用户数据
   3. value，自定义过滤属性
 * filter.type 过滤数据类型
-  1. param，通过动态参数设置属性，为默认
+  1. param，通过动态参数设置属性，为默认值
   2. cure，固化属性参数
-* filter.field 过滤属性
+* filter.field 过滤属性类型
+  1. 当type为param时，filter.field 代码生成时，模版参数的属性
+  2. 当type为cure时， filter.field 为当前填写的属性
+* filter.value 过滤值，读取代码生成时，模版参数的属性值
+* strategy 策略，可为空，配置模块要执行的策略，data为true时生效
+* strategy.name 策略名称
+  1. many_table 根据表进行分组，多表单数据模式
+  2. group_data 更具数据进行分组，单表多数据模式
+* strategy.type 过滤数据类型
+  1. param，通过动态参数设置属性，为默认值
+  2. cure，固化属性参数
+* strategy.field 过滤属性类型
+  1. 当type为param时，strategy.field 代码生成时，模版参数的属性
+  2. 当type为cure时， strategy.field 为当前填写的属性  
 ### 代码生成模版文件
 用于具体的代码生成的格式定义
 #### 文件格式：
