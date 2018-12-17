@@ -157,41 +157,40 @@ rule配置用于定义代码生成的规则策略
 2.module params参数 ``<#assign moduleParams="${moduleParams}"?eval />``
 ### 表参数引用  
 使用${}获取  
-0.<#assign params="${data}"?eval />,表数据  
-1.table,业务表实体  
-2.table.name,业务表名称  
-3.table.comment,业务表注释  
-4.table.parentTableFk,父表外键名称  
-5.table.parent,父表实体  
-6.table.capitalizeClassName,首字母大写类名  
-7.table.uncapitalizeClassName,首字母小写类名  
-8.table.queryColumns,获取查询字段  
-9.table.insertColumns,获取插入字段  
-10.table.updateColumns,获取编辑字段  
-11.table.listColumns,获取列表字段  
-12.table.intervalColumns,获取区间字段  
-13.table.closeIntervalColumns,获取闭区间字段  
-14.table.openIntervalColumns,获取开区间字段  
-15.table.childList,获取字表  
-16.table.genTableColumns,获取表字段实体列表，下面以tableColumn表示字段实体  
-17.tableColumn.name,字段名称  
-18.tableColumn.isNull,是否为空，0为空，1非空  
-19.tableColumn.sort,字段循序  
-20.tableColumn.isKey,是否是主键  
-21.tableColumn.comment,字段注释  
-22.tableColumn.jdbcType,获取jdbc类型  
-23.tableColumn.type,获取类型  
-24.tableColumn.formType,获取form表单类型  
-25.tableColumn.field,获取属性  
-26.tableColumn.queryType,获取搜索类型  
-27.tableColumn.isInsert,是否插入字段  
-28.tableColumn.isEdit,是否编辑字段  
-29.tableColumn.isList,是否列表字段  
-30.tableColumn.isQuery,是否查询字段  
-31.tableColumn.simpleType,获取简写类型  
-32.tableColumn.simpleJdbcType,获取简写jdbc类型  
-33.tableColumn.simpleField,获取简写属性  
-34.tableColumn.dataLength,获取jdbc属性最大长度  
+* table,业务表实体  
+* table.name,业务表名称  
+* table.comment,业务表注释  
+* table.parentTableFk,父表外键名称  
+* table.parent,父表实体  
+* table.capitalizeClassName,首字母大写类名  
+* table.uncapitalizeClassName,首字母小写类名  
+* table.queryColumns,获取查询字段  
+* table.insertColumns,获取插入字段  
+* table.updateColumns,获取编辑字段  
+* table.listColumns,获取列表字段  
+* table.intervalColumns,获取区间字段  
+* table.closeIntervalColumns,获取闭区间字段  
+* table.openIntervalColumns,获取开区间字段  
+* table.childList,获取字表  
+* table.genTableColumns,获取表字段实体列表，下面以tableColumn表示字段实体  
+* tableColumn.name,字段名称  
+* tableColumn.isNull,是否为空，0为空，1非空  
+* tableColumn.sort,字段循序  
+* tableColumn.isKey,是否是主键  
+* tableColumn.comment,字段注释  
+* tableColumn.jdbcType,获取jdbc类型  
+* tableColumn.type,获取类型  
+* tableColumn.formType,获取form表单类型  
+* tableColumn.field,获取属性  
+* tableColumn.queryType,获取搜索类型  
+* tableColumn.isInsert,是否插入字段  
+* tableColumn.isEdit,是否编辑字段  
+* tableColumn.isList,是否列表字段  
+* tableColumn.isQuery,是否查询字段  
+* tableColumn.simpleType,获取简写类型  
+* tableColumn.simpleJdbcType,获取简写jdbc类型  
+* tableColumn.simpleField,获取简写属性  
+* tableColumn.dataLength,获取jdbc属性最大长度  
 #### java语言 simpleType与jdbcType 对应关系  
 String --> varchar,text  
 Integer --> integer,int,tinyint  
