@@ -10,6 +10,7 @@
 6.1 [config.json文件](#configjson文件)  
 6.2 [rule.json文件](#rulejson文件)  
 6.3 [代码生成模版文件](#代码生成模版文件)  
+6.4 [描述文件](#描述文件) 
 7. [模版参数引用](#模版参数引用)  
 7.1 [基础参数引用](#基础参数引用)  
 7.2 [工具参数引用](#工具参数引用)  
@@ -140,9 +141,11 @@ rule配置用于定义代码生成的规则策略
 </template>
 ```
 #### 参数说明：  
-1.name:模版名称  
-2.filePath:生成路径与config的outBaseDir连用  
-3.content 代码生成的具体内容，使用freemarket解析
+* name:模版名称  
+* filePath:生成路径与config的outBaseDir连用  
+* content 代码生成的具体内容，使用freemarket解析
+### 描述文件
+建议添加描述文件来说明模版用途
 # 模版参数引用
 ### 基础参数引用
 * 当前时间 ${nowDate}  
