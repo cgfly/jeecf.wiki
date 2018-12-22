@@ -231,5 +231,5 @@ Time --> date,datetime,timestamp
 * ${data._count} 当前组的数量
 * <#assign nodeData="${data._nodes}"?eval />  当前表数据，所有参数
 # wiki
-* 网站本身不提供wiki功能，用户可以通过配置模版wiki后缀名，来转到wiki网址，默认wiki网址为Github地址（https://github.com/），用户可配置后缀名来转到Github的wiki地址。
+* 网站本身不提供wiki功能，用户可以通过配置模版wiki后缀名，来转到wiki网址，默认wiki网址为Github地址（https://github.com/） ，用户可配置后缀名来转到Github的wiki地址。
 * 可以在ctx.js文件中配置wiki默认网址
