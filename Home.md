@@ -17,6 +17,7 @@
 7.3 [cofig参数引用](#cofig参数引用)  
 7.4 [表参数引用](#表参数引用)  
 7.5 [表数据参数引用 ](#表数据参数引用)
+8. [wiki](#wiki)
 # 快速开始   
 1. 下载项目  
 2. 将 src/main/resources/document/jeecf.sql导入数据库，修改配置文件信息，数据库与redis连接信息  
@@ -229,3 +230,6 @@ Time --> date,datetime,timestamp
 * ${data.*} *匹配分组字段名称
 * ${data._count} 当前组的数量
 * <#assign nodeData="${data._nodes}"?eval />  当前表数据，所有参数
+# wiki
+* 网站本身不提供wiki功能，用户可以通过配置模版wiki后缀名，来转到wiki网址，默认wiki网址为Github地址（https://github.com/），用户可配置后缀名来转到Github的wiki地址。
+* 可以在ctx.js文件中配置wiki默认网址
