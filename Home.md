@@ -195,7 +195,8 @@ rule配置用于定义代码生成的规则策略
 * tableColumn.isQuery,是否查询字段  
 * tableColumn.simpleJdbcType,获取简写jdbc类型  
 * tableColumn.simpleField,获取简写属性  
-* tableColumn.dataLength,获取jdbc属性最大长度  
+* tableColumn.jdbcDataLength,获取jdbc类型整型长度 
+* tableColumn.jdbcDataFloatLength,获取jdbc类型浮点型长度
 #### queryType语义对应关系  
 0 --> "="  
 1 --> "!="  
