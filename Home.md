@@ -18,6 +18,9 @@
 7.4 [表参数引用](#表参数引用)  
 7.5 [表数据参数引用 ](#表数据参数引用)
 8. [wiki](#wiki)
+9. [功能扩展](#功能扩展)  
+9.1 [插件服务](#插件服务)  
+9.2 [虚表配置](#虚表配置)  
 # 快速开始   
 1. 下载项目  
 2. 将 src/main/resources/document/jeecf.sql导入数据库，修改配置文件信息，数据库与redis连接信息  
@@ -183,7 +186,6 @@ rule配置用于定义代码生成的规则策略
 * tableColumn.isKey,是否是主键  
 * tableColumn.comment,字段注释  
 * tableColumn.jdbcType,获取jdbc类型  
-* tableColumn.type,获取类型  
 * tableColumn.formType,获取form表单类型  
 * tableColumn.field,获取属性  
 * tableColumn.queryType,获取搜索类型  
@@ -191,23 +193,9 @@ rule配置用于定义代码生成的规则策略
 * tableColumn.isEdit,是否编辑字段  
 * tableColumn.isList,是否列表字段  
 * tableColumn.isQuery,是否查询字段  
-* tableColumn.simpleType,获取简写类型  
 * tableColumn.simpleJdbcType,获取简写jdbc类型  
 * tableColumn.simpleField,获取简写属性  
 * tableColumn.dataLength,获取jdbc属性最大长度  
-#### java语言 simpleType与jdbcType 对应关系  
-String --> varchar,text  
-Integer --> integer,int,tinyint  
-Long --> bigint  
-Date --> date,datetime,timestamp  
-BigDecimal --> decimal  
-#### go语言 simpleType与jdbcType对应关系  
-string --> varchar,text  
-int64 --> bigint  
-int32 --> integer,int  
-int8 --> tinyint  
-float64 --> double,decimal  
-Time --> date,datetime,timestamp  
 #### queryType语义对应关系  
 0 --> "="  
 1 --> "!="  
@@ -233,3 +221,11 @@ Time --> date,datetime,timestamp
 # wiki
 * 网站本身不提供wiki功能，用户可以通过配置模版wiki后缀名，来转到wiki网址，默认wiki网址为Github地址（https://github.com/） ，用户可配置后缀名来转到Github的wiki地址。
 * 可以在ctx.js文件中配置wiki默认网址
+# 功能扩展
+### 插件服务
+* 全量插件：全量插件包括上传的所有插件，可以把编写好的插件（jar包）,通过页面上传服务器。全量插件只用来查看和获取，不做实际操作。
+* 插件管理：不同的命名空间可以从全量插件里获取所需要的插件，获取的插件将在该命名空间下有效，并执行相应内容。
+* 编写插件需要依赖jeecf-module-osgi模块，实现Plugin接口，其中process方法为被调用的方法，order方法返回值用于业务编排（优先级由小到大），默认为0。
+### 虚表配置
+* 通过配置虚表可以在线上进行数据库表管理（建表或删表），注意只在当前数据源有效时，才能执行次操作
+* 通过配置虚表可以把虚表数据同步到数表配置中，供代码生成时选表使用，此操作无数据源有效限制
