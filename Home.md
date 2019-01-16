@@ -216,11 +216,14 @@ rule配置用于定义代码生成的规则策略
 ### 表数据参数引用  
 #### 单表数据  
 * <#assign jsonData="${data}"?eval />  表数据     
-#### 多表数据
+#### 单表多数据
 * ${data._name} 分组的第一个字段
 * ${data.*} *匹配分组字段名称
 * ${data._count} 当前组的数量
 * <#assign nodeData="${data._nodes}"?eval />  当前表数据，所有参数
+#### 树表数据
+* <#assign jsonData="${data}"?eval />  表数据  
+* ${jsonData._childs} 获取所有子节点数据
 # wiki
 * 网站本身不提供wiki功能，用户可以通过配置模版wiki后缀名，来转到wiki网址，默认wiki网址为Github地址（https://github.com/） ，用户可配置后缀名来转到Github的wiki地址。
 * 可以在ctx.js文件中配置wiki默认网址
