@@ -156,7 +156,7 @@ rule配置用于定义代码生成的规则策略
 ### 基础参数引用
 * 当前时间 ${nowDate}  
 * 当前命名空间id ${namespace}  
-* 当前用户名 ${username}    
+* 当前账号名 ${username}    
 * 页面定义的模版参数 ${*}  
 ### 工具参数引用
 #### ObjectTools工具
