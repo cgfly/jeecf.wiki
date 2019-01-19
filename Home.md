@@ -156,6 +156,7 @@ rule配置用于定义代码生成的规则策略
 ### 基础参数引用
 * 当前时间 ${nowDate}  
 * 当前命名空间id ${namespace}  
+* 当前用户名 ${username}    
 * 页面定义的模版参数 ${*}  
 ### 工具参数引用
 #### ObjectTools工具
@@ -163,6 +164,7 @@ rule配置用于定义代码生成的规则策略
 * ``${ObjectTools.groups(String,String ...)}`` 第一个参数需分组的json数据，第二个参数要分组的key，可多个。返回分组后的json数组，数据格式为分组的key对应的value，增加了_count（组的节点数），_nodes（该组的所有节点）
 ### cofig参数引用)
 1.params参数  ``<#assign params="${params}"?eval />``  
+1.name参数  ``${moduleName}``     
 2.module params参数 ``<#assign moduleParams="${moduleParams}"?eval />``
 ### 表参数引用  
 使用${}获取  
