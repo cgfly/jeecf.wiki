@@ -61,23 +61,43 @@ config.json文件主要用于配置代码生成文件文件相对路径，自定
       "name":"dict",
       "path":"dict/*.xml",  
       "rule":"default",
+      "match":"sys_*",
       "params" : {
          "version":"1.0"
       }
   }],
+  "distribution":{
+     "active":true,
+     "strategy": "like",
+     "type": "cure",
+     "field" : "tableName"
+  },
   "outBaseDir" : "src/main/java",
   "params" : {
      "author" : "jianyiming"
   }  
 }  
 ```
+#### distribution参数：
+* distribution 模块，当开启查询数据时，为各模块分发数据的总体配置  
+* active 默认false，是否开启分发模式  
+* strategy 分发策略
+  1. 当为like时，*号模糊匹配
+  2. 当为regex时，使用java正则  
+* type 分发类型  
+  1. param，通过动态参数设置属性，为默认值
+  2. cure，固化属性参数
+* field 分发属性
+  1. 当type为param时，field 代码生成时，模版参数的属性
+  2. 当type为cure时， field 为当前填写的属性  
 #### module参数：
-1.module 模块，每个module可以有独立的name,path,params  
-2.name 模块的名字，用于区分不同模块  
-3.path 模块指向的代码生成文件的相对路径，可以是数组["dict/1.xml","dict/2.xml"]，使用spring的
+* module 模块，每个module可以有独立的name,path,params  
+* name 模块的名字，用于区分不同模块  
+* path 模块指向的代码生成文件的相对路径，可以是数组["dict/1.xml","dict/2.xml"]，使用spring的
 PathMatchingResourcePatternResolver对通配符解析。  
-4.rule 规则参数，可以为空，默认为default，指向rule.json文件中配置的规则名称
-5.params 模块参数，用于当前模块匹配的所有路径代码模版文件。
+* rule 规则参数，可以为空，默认为default，指向rule.json文件中配置的规则名称
+* params 模块参数，用于当前模块匹配的所有路径代码模版文件。
+* match 模块参数，当开启分发时，当前模块匹配数据的规则
 #### outBaseDir参数:  
 outBaseDir 可以为空，生成文件输出的基础路径。  
 #### params参数  
@@ -198,7 +218,6 @@ rule配置用于定义代码生成的规则策略
 * tableColumn.isList,是否列表字段  
 * tableColumn.isQuery,是否查询字段  
 * tableColumn.simpleJdbcType,获取简写jdbc类型  
-* tableColumn.simpleField,获取简写属性  
 * tableColumn.jdbcDataLength,获取jdbc类型整型长度 
 * tableColumn.jdbcDataFloatLength,获取jdbc类型浮点型长度
 #### queryType语义对应关系  
