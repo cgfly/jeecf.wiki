@@ -22,9 +22,13 @@
 9.1 [插件服务](#插件服务)  
 9.2 [虚表配置](#虚表配置)  
 # 快速开始   
-1. 下载项目  
-2. 将 src/main/resources/document/jeecf.sql导入数据库，修改配置文件信息，数据库与redis连接信息  
-3. 启动Application，默认端口8801，用户名：admin,密码：123456  
+1.下载项目  
+2.将 dist/sql/jeecf.sql导入数据库，修改配置文件信息，数据库与redis连接信息 。
+3.启动Application，默认端口8801，用户名：admin,密码：123456  
+4.例子模版文件在 dist/example-tmpl文件夹下  
+5.插件模版文件在 dist/example-plugin文件夹下  
+6.基于docker-compose启动，jeecf-parent/docker-compose 文件夹下  
+7.命令行客户端项目地址:https://github.com/cgfly/jeecf-cli  
 # 基础配置
 * 菜单，通过配置菜单添加需要新要的新的页面,基于权限判断用户是否拥有该菜单  
 * 命名空间，命名空间决定数据的隔离，通过命名空间可以对数据进行分组，基于权限判断用户是否拥有该命名空间  
